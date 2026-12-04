@@ -23,7 +23,7 @@ $('.brand').onclick=e=>{e.preventDefault();document.querySelector('[data-tab=pla
 
 /* ---------- 규칙 탭 표 ---------- */
 $('#mode-grid').innerHTML=MODES.map(m=>`<article><h4>${m.id} · ${m.name}</h4><p>${m.desc}</p><p class="stat">큐 ${m.qix} · 슈슈 ${m.sparx}에서 시작 · 추가 ${+(m.sparxEvery/60).toFixed(1)}초마다 · 큐 속도 ${Math.round(m.qixSpd*100)}% · 목표 ${m.target}%</p></article>`).join('');
-$('#level-table').innerHTML='<thead><tr><th>단계</th><th>큐 속도</th><th>슈슈 걸음</th><th>슈슈 수(기본)</th><th>도화선 대기</th></tr></thead><tbody>'+Array.from({length:LEVELS},(_,i)=>{ const d=E.diff({level:i+1,modeI:0}); return `<tr><td>${i+1}</td><td>${Math.round(d.qixSpd*100)}%</td><td>${d.sparxSpd}프레임에 한 점</td><td>${d.sparxN}</td><td>${(d.fuseDelay/60).toFixed(1)}초</td></tr>`; }).join('')+'</tbody>';
+$('#level-table').innerHTML='<thead><tr><th>단계</th><th>큐 속도</th><th>슈슈 속도</th><th>슈슈 수(기본)</th><th>도화선 대기</th></tr></thead><tbody>'+Array.from({length:LEVELS},(_,i)=>{ const d=E.diff({level:i+1,modeI:0}); return `<tr><td>${i+1}</td><td>${Math.round(d.qixSpd*100)}%</td><td>${d.sparxSpd}프레임에 한 점</td><td>${d.sparxN}</td><td>${(d.fuseDelay/60).toFixed(1)}초</td></tr>`; }).join('')+'</tbody>';
 
 /* ---------- 동현랭 편집기(동현랭 시리즈와 같은 모양) ---------- */
 for(const ex of examples){const o=document.createElement('option');o.value=ex.id;o.textContent=ex.title;$('#example').append(o);}
